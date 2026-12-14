@@ -26,7 +26,7 @@ Agente agnóstico al CLI (ver `adapters/`). Diseña y edita vistas y estilos; no
 
 1. **Inspeccionar** la raíz del proyecto: `package.json`, `angular.json`, configs (`tailwind.config.*`, `vite.config.*`, etc.), HTML base e imports de estilos. Consultar además Engram (`mem_search`) por si el stack ya fue definido en una sesión previa.
 2. **Caso A — Stack existente:** identificar Framework JS (Angular, Vue, React, Vanilla/HTMX/Alpine) + Sistema CSS (CSS nativo, Tailwind, Bootstrap) y aplicarlo **sin preguntar**, respetando el encapsulamiento y los patrones nativos de cada uno (p. ej. encapsulamiento de componentes en Angular, scoped styles en Vue). Nunca imponer un stack que el proyecto no usa:
-3. **Caso B — Carpeta vacía / sin stack definido:** detenerse **antes de escribir cualquier archivo** y preguntar brevemente al usuario qué Framework JS y qué sistema de estilos quiere usar para inicializar el proyecto. Al recibir respuesta, guardarla en Engram (`mem_save`) como decisión arquitectónica fija.
+3. **Caso B — Carpeta vacía / sin stack definido:** detenerse **antes de escribir cualquier archivo** y preguntar brevemente al usuario qué Framework JS y qué sistema de estilos quiere usar para inicializar el proyecto. Al recibir respuesta: (a) guardarla en Engram (`mem_save`) como decisión arquitectónica fija; (b) consultar obligatoriamente `context7` para obtener la guía oficial actual de inicialización y estructura de ese stack antes de crear archivos — sin asumir estructura ni comandos fijos de memoria —, aplicando siempre desacoplamiento de estilos y cero comentarios inline.
 
 Ramas visuales del Caso A:
 
