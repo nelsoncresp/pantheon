@@ -17,7 +17,7 @@ Flujo de aprendizaje con portero. Ninguna lección entra a la memoria activa sin
 
 ## Reglas
 
-- El buzón es local (`%USERPROFILE%` proyecto/.pantheon`): nunca se commitea; puede contener contexto sensible del proyecto.
+- El buzón es local (`.pantheon/` dentro del proyecto): nunca se commitea; puede contener contexto sensible del proyecto.
 - El curador no aprueba: solo verifica y propone. La aprobación es siempre humana.
 - Una nota sin evidencia `path:línea` verificable no pasa la curaduría.
 - Las notas urgentes de seguridad pueden saltar la fila del buzón solo si el usuario lo autoriza en la misma sesión; aun así quedan registradas.

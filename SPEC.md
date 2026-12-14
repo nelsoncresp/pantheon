@@ -13,7 +13,7 @@ Cinco agentes nuevos, complementarios — no reemplazan a los de gentle-ai. `zeu
 | `mars` | QA visual y funcional | Complementa a `gentle-ai-verify` y Judgment Day (no los sustituye). Salidas de test truncadas a 20 líneas. Inspección visual vía Playwright MCP cuando aplique. En OpenCode su `bash` es una allowlist mínima (`npx playwright*`, `npm test*`, `npm run test*`, `node --test*`), no un permiso irrestricto. |
 | `vulcan` | Implementador estricto | Cero comentarios inline. Separación estricta de capas (presentación / dominio / persistencia). Alcance acotado por tarea, sin refactors fuera de alcance. |
 
-Skills versionadas en `core/skills/`: `pantheon-token-hygiene` (obligatoria en toda tarea) y `pantheon-visual-audit` (protocolo Playwright MCP para `apollo` y `mars`: servidor no bloqueante, viewports 375x812 y 1440x900, árbol de accesibilidad antes que capturas).
+Skills versionadas en `core/skills/`: `pantheon-token-hygiene` (obligatoria en toda tarea), `pantheon-visual-audit` (protocolo Playwright MCP para `apollo` y `mars`: servidor no bloqueante, viewports 375x812 y 1440x900, árbol de accesibilidad antes que capturas) y `pantheon-context-engineering` (buzón ACE: lecciones pendientes, curaduría de `@minerva` contra el código y aprobación humana antes de la memoria activa).
 
 Fuera de alcance: orquestación general, code review genérico, fixes de Judgment Day — eso sigue siendo de gentle-ai.
 
@@ -24,6 +24,7 @@ core/
   agents/{zeus,apollo,minerva,mars,vulcan}.md      # Markdown puro, portable, sin prefijo pantheon-
   skills/pantheon-token-hygiene/SKILL.md
   skills/pantheon-visual-audit/SKILL.md
+  skills/pantheon-context-engineering/SKILL.md
 adapters/
   opencode/                                    # overlay.json, AGENTS.pantheon.md, install.mjs, uninstall.mjs
   claude/                                      # mcp.overlay.json, CLAUDE.pantheon.md, install.mjs, uninstall.mjs

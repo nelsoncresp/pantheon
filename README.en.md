@@ -16,7 +16,7 @@
   <img src="assets/bannersvg.svg" alt="Pantheon — Zeus, Apollo, Minerva, Mars, Vulcan" width="100%">
 </p>
 
-Modular extension built **on top of gentle-ai** for OpenCode, Claude Code, and Antigravity. Pantheon does not replace gentle-ai — it adds a primary orchestrator (`zeus`) plus four specialized agents (`apollo`, `minerva`, `mars`, `vulcan`) and two skills (`pantheon-token-hygiene`, `pantheon-visual-audit`) for visual design, context mapping, QA, and strict implementation work.
+Modular extension built **on top of gentle-ai** for OpenCode, Claude Code, and Antigravity. Pantheon does not replace gentle-ai — it adds a primary orchestrator (`zeus`) plus four specialized agents (`apollo`, `minerva`, `mars`, `vulcan`) and three skills (`pantheon-token-hygiene`, `pantheon-visual-audit`, `pantheon-context-engineering`) for visual design, context mapping, QA, and strict implementation work.
 
 This repository contains no application or frontend. It is a configuration package: small Node installers that merge Pantheon agents, skills, and MCP servers into the config of the CLI you already use (OpenCode and Claude Code). Antigravity is a manual route with no supported Pantheon installer: see "Antigravity" below.
 
