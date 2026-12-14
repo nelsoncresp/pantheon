@@ -8,6 +8,11 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Agent Context Engineering flow: local learning mailbox
+  (`.pantheon/learnings/pending/`, git-ignored), @minerva as curator
+  verifying notes against code, human approval before Engram activation;
+  documented in the new `pantheon-context-engineering` skill and the
+  Pantheon constitution block. README banner (`assets/bannersvg.svg`).
 - `zeus` primary orchestrator agent (Gentle ODD base + Pantheon routing
   constitution) as the default agent in OpenCode; the OpenCode installer now
   honors `default_agent` from the overlay.

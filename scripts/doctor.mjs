@@ -67,7 +67,7 @@ const badModels = pantheon.filter(name => {
 report(opencodeOverlay !== null && badModels.length === 0, "OpenCode agents default to a free model", badModels.length ? `missing/non-free: ${badModels.join(", ")}` : "");
 
 const srcSkills = join(repoRoot, "core", "skills");
-const missingSkills = ["pantheon-token-hygiene", "pantheon-visual-audit"].filter(d => {
+const missingSkills = ["pantheon-token-hygiene", "pantheon-visual-audit", "pantheon-context-engineering"].filter(d => {
   const skillMd = join(srcSkills, d, "SKILL.md");
   return !existsSync(skillMd);
 });

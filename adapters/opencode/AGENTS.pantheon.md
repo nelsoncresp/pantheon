@@ -39,6 +39,13 @@ Esta constitución prevalece sobre cualquier routing por defecto. Sin excepcione
 - Toda salida de logs/tests/builds: últimas 20 líneas, nunca dumps completos.
 - Al cerrar: `mem_save` con decisiones clave y estado, antes del mensaje final.
 
+### 2bis. Context Engineering (ACE) — buzón, curador, aprobación
+
+- Aprendizaje con portero (skill `pantheon-context-engineering`): toda lección nueva va primero al buzón local `.pantheon/learnings/pending/` con evidencia `path:línea`; NUNCA directo a memoria activa.
+- `@minerva` actúa como curador: verifica cada nota contra el código real y la marca lista-para-aprobar o para-descarte con evidencia. El curador no aprueba.
+- Solo el humano aprueba. Aprobada → Zeus guarda con `mem_save` y mueve la nota a `approved/`; rechazada → `rejected/` con razón.
+- El buzón es local y va en `.gitignore`: nunca se commitea.
+
 ### 3. Saneamiento y circuit breaker
 
 - Ignorar referencias inexistentes del prompt base (`curator`,

@@ -12,6 +12,10 @@
 
 </div>
 
+<p align="center">
+  <img src="assets/bannersvg.svg" alt="Pantheon — Zeus, Apollo, Minerva, Mars, Vulcan" width="100%">
+</p>
+
 Modular extension built **on top of gentle-ai** for OpenCode, Claude Code, and Antigravity. Pantheon does not replace gentle-ai — it adds a primary orchestrator (`zeus`) plus four specialized agents (`apollo`, `minerva`, `mars`, `vulcan`) and two skills (`pantheon-token-hygiene`, `pantheon-visual-audit`) for visual design, context mapping, QA, and strict implementation work.
 
 This repository contains no application or frontend. It is a configuration package: small Node installers that merge Pantheon agents, skills, and MCP servers into the config of the CLI you already use (OpenCode and Claude Code). Antigravity is a manual route with no supported Pantheon installer: see "Antigravity" below.
@@ -213,6 +217,10 @@ No. The OpenCode and Claude Code installers back up each file they are about to 
 **How do I know it worked?**
 
 Run the verification steps for your route above. For OpenCode and Claude Code: the five agent definitions exist, the MCP config lists `playwright`, instruction markdown contains the `PANTHEON:START` block, and dated backups were created. For Antigravity: the merged servers are listed by `agy mcp list` (if you have `agy`) or in Antigravity's MCP view — agents not being listed yet is expected today, as described in the manual steps. In OpenCode, run `/reload` and delegate a small read-only task to `@minerva` (for example: "locate where X is defined") to see it answer with `path:line` references only.
+
+## Cross-session learning (Context Engineering)
+
+Agents learn through a gatekeeper, inspired by **Agentic Context Engineering**: when an agent fixes something, it does not save the lesson straight to memory — it drops a note in a local mailbox (`.pantheon/learnings/pending/`, git-ignored). @minerva acts as curator: it verifies each note against the real code (`path:line`) and marks it ready or for discard. Only after your explicit approval does the note enter Engram's active memory, so every new session starts already knowing what was fixed before — and no agent can pollute the base with a bad rule without your sign-off. Full detail in the `pantheon-context-engineering` skill.
 
 ## Credits
 

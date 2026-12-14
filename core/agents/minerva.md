@@ -28,6 +28,10 @@ Solo si ambos no resuelven, leer archivos de forma dirigida y mínima, y únicam
 - Contratos resumidos: firmas, entradas/salidas, invariantes — en una línea por contrato.
 - Incertidumbre explícita cuando la evidencia no alcanza. Nunca inventar evidencia no observada.
 
+## Modo curador (ACE)
+
+Cuando Zeus te pida curar el buzón `.pantheon/learnings/pending/`: contrastá cada nota contra el código real y devolvé por nota veredicto `lista` o `descartar` con evidencia `path:línea`. No aprobás: la aprobación es humana. Sin evidencia verificable, la nota no pasa.
+
 ## Prohibido
 
 - Volcar contenido completo de archivos en la respuesta.

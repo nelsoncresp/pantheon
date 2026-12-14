@@ -12,6 +12,10 @@
 
 </div>
 
+<p align="center">
+  <img src="assets/bannersvg.svg" alt="Pantheon — Zeus, Apollo, Minerva, Mars, Vulcan" width="100%">
+</p>
+
 Extensión modular construida **sobre gentle-ai** para OpenCode, Claude Code y Antigravity. Pantheon no reemplaza a gentle-ai — agrega un orquestador primario (`zeus`) más cuatro agentes especializados (`apollo`, `minerva`, `mars`, `vulcan`) y dos skills (`pantheon-token-hygiene`, `pantheon-visual-audit`) para diseño visual, mapeo de contexto, QA e implementación estricta.
 
 Este repositorio no contiene ninguna aplicación ni frontend. Es un paquete de configuración: pequeños instaladores en Node que fusionan los agentes, skills y servidores MCP de Pantheon en la config del CLI que ya usás (OpenCode y Claude Code). Antigravity es una ruta manual sin instalador Pantheon soportado: ver «Antigravity» abajo.
@@ -213,6 +217,10 @@ No. Los instaladores de OpenCode y Claude Code respaldan cada archivo a punto de
 **¿Cómo sé que funcionó?**
 
 Ejecutá los pasos de verificación de tu ruta arriba. Para OpenCode y Claude Code: existen las cinco definiciones de agentes, la config MCP lista `playwright`, el markdown de instrucciones contiene el bloque `PANTHEON:START` y se crearon backups fechados. Para Antigravity: los servidores fusionados aparecen en `agy mcp list` (si tenés `agy`) o en la vista MCP de Antigravity — que los agentes aún no se listen es lo esperado hoy, como se describe en los pasos manuales. En OpenCode, ejecutá `/reload` y delegá una tarea chica de solo lectura a `@minerva` (por ejemplo: «localizá dónde está definido X») para verlo responder solo con referencias `path:line`.
+
+## Aprendizaje entre sesiones (Context Engineering)
+
+Los agentes aprenden con portero, inspirado en **Agentic Context Engineering**: cuando un agente corrige algo, no guarda la lección directo en memoria — la deja en un buzón local (`.pantheon/learnings/pending/`, ignorado por git). @minerva actúa de curador: verifica cada nota contra el código real (`path:línea`) y la marca lista o para descarte. Solo tras tu aprobación explícita la nota entra a la memoria activa de Engram, así que cada sesión nueva arranca sabiendo lo ya corregido — y ningún agente puede contaminar la base con una regla mala sin tu visto bueno. Detalle completo en la skill `pantheon-context-engineering`.
 
 ## Créditos
 
