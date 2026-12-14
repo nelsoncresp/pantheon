@@ -6,6 +6,12 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- `zeus` primary orchestrator agent (Gentle ODD base + Pantheon routing
+  constitution) as the default agent in OpenCode; the OpenCode installer now
+  honors `default_agent` from the overlay.
+
 ### Changed
 
 - Raise the Node.js floor from 18 to 20 LTS; the CI smoke matrix now runs

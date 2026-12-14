@@ -1,6 +1,6 @@
 # Pantheon
 
-Modular extension built **on top of gentle-ai** for OpenCode, Claude Code, and Antigravity. Pantheon does not replace gentle-ai — it adds four specialized agents (`apollo`, `minerva`, `mars`, `vulcan`) and two skills (`pantheon-token-hygiene`, `pantheon-visual-audit`) for visual design, context mapping, QA, and strict implementation work.
+Modular extension built **on top of gentle-ai** for OpenCode, Claude Code, and Antigravity. Pantheon does not replace gentle-ai — it adds a primary orchestrator (`zeus`) plus four specialized agents (`apollo`, `minerva`, `mars`, `vulcan`) and two skills (`pantheon-token-hygiene`, `pantheon-visual-audit`) for visual design, context mapping, QA, and strict implementation work.
 
 This repository contains no application or frontend. It is a configuration package: small Node installers that merge Pantheon agents, skills, and MCP servers into the config of the CLI you already use (OpenCode and Claude Code). Antigravity is a manual route with no supported Pantheon installer: see "Antigravity" below.
 
@@ -117,7 +117,7 @@ Invalid JSON in an existing config is a clean failure for the OpenCode and Claud
 
 ## Uninstall
 
-The OpenCode and Claude Code adapters ship a symmetric `uninstall.mjs` next to their installer. It removes only Pantheon-owned entries — the four agents, the MCP servers from that adapter's overlay, the linked `pantheon-*` skills, and the `<!-- PANTHEON:START -->` block — while foreign keys, agents, providers, and credentials in your config stay untouched. Every file is backed up to a dated `.bak-<timestamp>` copy before it is modified or deleted, and `--dry-run` prints every intended change while writing nothing. Use the same flag you used at install time (`--local` for per-project installs). The Antigravity manual route has no supported uninstaller command; remove it by hand as described under "Antigravity" below.
+The OpenCode and Claude Code adapters ship a symmetric `uninstall.mjs` next to their installer. It removes only Pantheon-owned entries — the Pantheon agents, the MCP servers from that adapter's overlay, the linked `pantheon-*` skills, and the `<!-- PANTHEON:START -->` block — while foreign keys, agents, providers, and credentials in your config stay untouched. Every file is backed up to a dated `.bak-<timestamp>` copy before it is modified or deleted, and `--dry-run` prints every intended change while writing nothing. Use the same flag you used at install time (`--local` for per-project installs). The Antigravity manual route has no supported uninstaller command; remove it by hand as described under "Antigravity" below.
 
 OpenCode:
 
@@ -167,7 +167,7 @@ Playwright MCP runs pinned via `npx -y @playwright/mcp@0.0.87` in the OpenCode a
 - **`ERROR: ...opencode.json not found. Install gentle-ai first`** — OpenCode only. Install gentle-ai first, then re-run the Pantheon installer.
 - **`ERROR: Invalid JSON in <path>. Fix the file and re-run.`** — your existing config file has a JSON syntax error (a trailing comma is the usual cause). For the OpenCode and Claude Code installers, fix it, then re-run the installer: nothing about the merge half-applies there, because the installer stops cleanly with exit code 1 before writing. On the Antigravity manual route there is no installer check — fix the JSON in `~/.gemini/config/mcp_config.json` by hand and verify the MCP list again.
 - **Agents do not appear** — in OpenCode, run `/reload` (do not restart). Then verify the agent keys exist in the config at the path for your OS (see table above), and re-run the installer. For Claude Code, start a new session from the directory where you installed (project directory for `--local` installs). For Antigravity, agents not being listed is the expected audit result today (see step 4 above), not a sign you copied wrong; the verified part of that route is the MCP merge.
-- **Model / credits errors in OpenCode** — by default all four Pantheon agents use the free `opencode/muse-ember-1.1-free` model (see `"model"` per agent in `adapters/opencode/overlay.json`). Free models can hit credit or rate limits. To use another model, change the `"model"` value in that overlay file before re-running the installer. Claude Code and Antigravity routes use your own CLI's models and auth, which this package does not set.
+- **Model / credits errors in OpenCode** — by default all five Pantheon agents use the free `opencode/muse-ember-1.1-free` model (see `"model"` per agent in `adapters/opencode/overlay.json`). Free models can hit credit or rate limits. To use another model, change the `"model"` value in that overlay file before re-running the installer. Claude Code and Antigravity routes use your own CLI's models and auth, which this package does not set.
 - **`WARN: symlink failed ... copied instead`** — OpenCode and Claude Code installers only. Windows without Developer Mode or admin rights cannot create symlinks. This is normal: the installer falls back to copying files, and re-running refreshes the copies (with dated backups of the previous ones).
 - **Playwright MCP does not start** — it is fetched on first launch with `npx -y @playwright/mcp@0.0.87`, which needs network access to the npm registry once. Check `node --version` is >= 20 and that `npx` works, then start a new session.
 
@@ -183,7 +183,7 @@ No. The OpenCode and Claude Code installers back up each file they are about to 
 
 **How do I know it worked?**
 
-Run the verification steps for your route above. For OpenCode and Claude Code: the four agent definitions exist, the MCP config lists `playwright`, instruction markdown contains the `PANTHEON:START` block, and dated backups were created. For Antigravity: the merged servers are listed by `agy mcp list` (if you have `agy`) or in Antigravity's MCP view — agents not being listed yet is expected today, as described in the manual steps. In OpenCode, run `/reload` and delegate a small read-only task to `@minerva` (for example: "locate where X is defined") to see it answer with `path:line` references only.
+Run the verification steps for your route above. For OpenCode and Claude Code: the five agent definitions exist, the MCP config lists `playwright`, instruction markdown contains the `PANTHEON:START` block, and dated backups were created. For Antigravity: the merged servers are listed by `agy mcp list` (if you have `agy`) or in Antigravity's MCP view — agents not being listed yet is expected today, as described in the manual steps. In OpenCode, run `/reload` and delegate a small read-only task to `@minerva` (for example: "locate where X is defined") to see it answer with `path:line` references only.
 
 ## License and distribution
 

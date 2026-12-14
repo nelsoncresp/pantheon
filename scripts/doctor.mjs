@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(here, "..");
-const pantheon = ["apollo", "minerva", "mars", "vulcan"];
+const pantheon = ["zeus", "apollo", "minerva", "mars", "vulcan"];
 let failures = 0;
 
 if (process.argv.includes("--help")) {

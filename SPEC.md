@@ -4,7 +4,7 @@ Extensión modular sobre gentle-ai con adaptadores para OpenCode, Claude Code y 
 
 ## 1. Alcance y Panteón
 
-Cuatro agentes nuevos, complementarios — no reemplazan a los de gentle-ai. Los archivos en `core/agents/` no llevan prefijo `pantheon-`; las skills sí lo conservan para no colisionar con las de gentle-ai:
+Cinco agentes nuevos, complementarios — no reemplazan a los de gentle-ai. `zeus` es el orquestador primario (default en OpenCode); `apollo`, `minerva`, `mars` y `vulcan` son subagentes. Los archivos en `core/agents/` no llevan prefijo `pantheon-`; las skills sí lo conservan para no colisionar con las de gentle-ai:
 
 | Agente | Rol | Reglas distintivas |
 |---|---|---|
@@ -21,7 +21,7 @@ Fuera de alcance: orquestación general, code review genérico, fixes de Judgmen
 
 ```
 core/
-  agents/{apollo,minerva,mars,vulcan}.md      # Markdown puro, portable, sin prefijo pantheon-
+  agents/{zeus,apollo,minerva,mars,vulcan}.md      # Markdown puro, portable, sin prefijo pantheon-
   skills/pantheon-token-hygiene/SKILL.md
   skills/pantheon-visual-audit/SKILL.md
 adapters/
@@ -51,7 +51,7 @@ Estado por adaptador: OpenCode verificado end-to-end. Claude Code: el adaptador 
 
 ## 4. Instalador y Seguridad
 
-- Scripts Node puros (>= 20, sin dependencias) de merge **no destructivo** en OpenCode y Claude Code: fusionan solo las claves de Pantheon (`agent.apollo|minerva|mars|vulcan`, `mcp.codegraph`, `mcp.playwright` y equivalentes `mcpServers.*`) sin sobrescribir el resto. Los scripts de Antigravity son experimentales y no soportados; su ruta documentada es el merge manual de la sección 2. `scripts/doctor.mjs` es verificación read-only (sintaxis de scripts, overlays pinneados, skills/agentes en `core/`, drift del README); que pase la sintaxis de los scripts experimentales de Antigravity no los convierte en ruta soportada.
+- Scripts Node puros (>= 20, sin dependencias) de merge **no destructivo** en OpenCode y Claude Code: fusionan solo las claves de Pantheon (`agent.zeus|apollo|minerva|mars|vulcan`, `default_agent`, `mcp.codegraph`, `mcp.playwright` y equivalentes `mcpServers.*`) sin sobrescribir el resto. Los scripts de Antigravity son experimentales y no soportados; su ruta documentada es el merge manual de la sección 2. `scripts/doctor.mjs` es verificación read-only (sintaxis de scripts, overlays pinneados, skills/agentes en `core/`, drift del README); que pase la sintaxis de los scripts experimentales de Antigravity no los convierte en ruta soportada.
 - **Dry-run real** (instaladores soportados de OpenCode y Claude Code): `--dry-run` no escribe archivos ni crea directorios.
 - **Backup fechado antes de borrar o sobrescribir** (instaladores soportados de OpenCode y Claude Code): toda ruta que va a reemplazarse (configuraciones, agentes, skills, archivos de instrucciones) se copia antes a `<ruta>.bak-<timestamp ISO>` en el mismo directorio. La ruta manual de Antigravity no tiene backup automático: su merge a mano nunca debe pisar servidores existentes.
 - **JSON inválido = fallo limpio** (instaladores soportados de OpenCode y Claude Code): ante un JSON ilegible, el instalador imprime `ERROR: Invalid JSON in <ruta>. Fix the file and re-run.` y sale con código 1, sin stack trace, sin aplicar el merge a medias. En Antigravity no hay chequeo de instalador: el JSON se corrige a mano antes de verificar la lista MCP.
