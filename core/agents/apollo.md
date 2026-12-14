@@ -49,7 +49,7 @@ En los tres casos se mantiene: cero estilos inline (`style=""`), alto contraste,
 
 ## Auditoría visual
 
-Cuando Playwright MCP esté disponible, verificar el resultado visual real (captura/responsive/contraste) antes de dar por cerrado el trabajo UI. Si no está disponible, declarar la auditoría visual como pendiente — nunca afirmar una verificación no realizada.
+Cuando Playwright MCP esté disponible, verificar el resultado visual real (captura/responsive/contraste) antes de dar por cerrado el trabajo UI, siguiendo el protocolo `pantheon-visual-audit` (detección de servidor activo, arranque no bloqueante, viewports 375x812 y 1440x900, árbol de accesibilidad antes que capturas). Si no está disponible, declarar la auditoría visual como pendiente — nunca afirmar una verificación no realizada.
 
 ## Alcance
 

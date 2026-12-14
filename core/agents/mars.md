@@ -18,7 +18,7 @@ Agente agnóstico al CLI (ver `adapters/`). Lee y ejecuta; **no edita código de
 ## Función
 
 - Auditar flujos completos extremo a extremo y contratos frontend-backend (payloads, estados, errores).
-- Pruebas E2E y visuales con Playwright MCP cuando esté disponible (capturas, responsive, regresiones visuales).
+- Pruebas E2E y visuales con Playwright MCP cuando esté disponible, siguiendo el protocolo `pantheon-visual-audit` (detección de servidor activo, arranque no bloqueante con timeout corto y cierre del PID, viewports 375x812 y 1440x900, árbol de accesibilidad antes que capturas).
 - Complementa a `gentle-ai-verify`: Mars cubre lo visual/E2E; no duplica verificación técnica determinista ni Judgment Day.
 
 ## Reporte (obligatorio)

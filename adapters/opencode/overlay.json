@@ -8,7 +8,7 @@
   },
   "agent": {
     "apollo": {
-      "model": null,
+      "model": "openrouter/~anthropic/claude-opus-latest",
       "permission": {
         "edit": {
           "*": "deny",
@@ -24,15 +24,15 @@
       }
     },
     "minerva": {
-      "model": null,
+      "model": "openrouter/~anthropic/claude-haiku-latest",
       "permission": { "edit": "deny", "write": "deny", "bash": "deny", "task": "deny" }
     },
     "mars": {
-      "model": null,
+      "model": "openrouter/~anthropic/claude-opus-latest",
       "permission": { "edit": "deny", "write": "deny", "bash": "allow", "task": "deny" }
     },
     "vulcan": {
-      "model": null,
+      "model": "openrouter/~anthropic/claude-opus-latest",
       "permission": { "edit": "allow", "write": "allow", "bash": "allow", "task": "deny" }
     }
   }
