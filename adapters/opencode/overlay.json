@@ -2,37 +2,59 @@
   "mcp": {
     "playwright": {
       "type": "local",
-      "command": ["npx", "-y", "@playwright/mcp@latest"],
+      "command": ["npx", "-y", "@playwright/mcp@0.0.87"],
       "enabled": true
     }
   },
   "agent": {
     "apollo": {
-      "model": "openrouter/~anthropic/claude-opus-latest",
+      "model": "opencode/muse-ember-1.1-free",
       "permission": {
         "edit": {
           "*": "deny",
           "**/*.css": "allow",
           "**/*.scss": "allow",
-          "**/styles/**": "allow",
-          "**/components/**": "allow",
-          "**/views/**": "allow",
-          "**/templates/**": "allow"
+          "**/*.sass": "allow",
+          "**/*.less": "allow",
+          "**/*.html": "allow",
+          "**/*.htm": "allow",
+          "**/components/**/*.css": "allow",
+          "**/components/**/*.scss": "allow",
+          "**/components/**/*.html": "allow",
+          "**/views/**/*.css": "allow",
+          "**/views/**/*.scss": "allow",
+          "**/views/**/*.html": "allow",
+          "**/templates/**/*.css": "allow",
+          "**/templates/**/*.scss": "allow",
+          "**/templates/**/*.html": "allow",
+          "**/styles/**/*.css": "allow",
+          "**/styles/**/*.scss": "allow"
         },
         "bash": "deny",
         "task": "deny"
       }
     },
     "minerva": {
-      "model": "openrouter/~anthropic/claude-haiku-latest",
+      "model": "opencode/muse-ember-1.1-free",
       "permission": { "edit": "deny", "write": "deny", "bash": "deny", "task": "deny" }
     },
     "mars": {
-      "model": "openrouter/~anthropic/claude-opus-latest",
-      "permission": { "edit": "deny", "write": "deny", "bash": "allow", "task": "deny" }
+      "model": "opencode/muse-ember-1.1-free",
+      "permission": {
+        "edit": "deny",
+        "write": "deny",
+        "bash": {
+          "*": "deny",
+          "npx playwright*": "allow",
+          "npm test*": "allow",
+          "npm run test*": "allow",
+          "node --test*": "allow"
+        },
+        "task": "deny"
+      }
     },
     "vulcan": {
-      "model": "openrouter/~anthropic/claude-opus-latest",
+      "model": "opencode/muse-ember-1.1-free",
       "permission": { "edit": "allow", "write": "allow", "bash": "allow", "task": "deny" }
     }
   }

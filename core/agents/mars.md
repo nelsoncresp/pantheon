@@ -5,7 +5,12 @@ permission:
   read: allow
   edit: false
   write: false
-  bash: allow
+  bash:
+    "*": deny
+    "npx playwright*": allow
+    "npm test*": allow
+    "npm run test*": allow
+    "node --test*": allow
   mcp:
     playwright: allow
   task: deny

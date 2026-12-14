@@ -1,11 +1,11 @@
 ---
 name: pantheon-visual-audit
-description: Protocolo de auditoría visual con @playwright/mcp para pantheon-apollo y pantheon-mars — servidor local no bloqueante, viewports móvil/escritorio, árbol de accesibilidad primero, salida telegráfica.
+description: Protocolo de auditoría visual con @playwright/mcp para apollo y mars — servidor local no bloqueante, viewports móvil/escritorio, árbol de accesibilidad primero, salida telegráfica.
 ---
 
 # Pantheon Visual Audit
 
-Protocolo operativo para auditar interfaces reales con `@playwright/mcp` sin bloquear la terminal ni consumir tokens excesivos. Usado por `pantheon-apollo` y `pantheon-mars`.
+Protocolo operativo para auditar interfaces reales con `@playwright/mcp` sin bloquear la terminal ni consumir tokens excesivos. Usado por `@apollo` y `@mars`.
 
 ## 1. Detección de servidor activo
 

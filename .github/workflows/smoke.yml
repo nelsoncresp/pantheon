@@ -1,0 +1,58 @@
+name: smoke
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Syntax check (node --check)
+        run: |
+          node --version
+          node --check adapters/opencode/install.mjs
+          node --check adapters/opencode/uninstall.mjs
+          node --check adapters/claude/install.mjs
+          node --check adapters/claude/uninstall.mjs
+          node --check adapters/antigravity/install.mjs
+          node --check adapters/antigravity/uninstall.mjs
+          node --check scripts/doctor.mjs
+      - name: Doctor (read-only verification)
+        run: node scripts/doctor.mjs
+      - name: Dry-run installers in sandbox HOME
+        env:
+          HOME: ${{ runner.temp }}/pantheon-home
+          USERPROFILE: ${{ runner.temp }}/pantheon-home
+        run: |
+          mkdir -p "$HOME/.config/opencode" "$RUNNER_TEMP/pantheon-project"
+          printf '%s\n' '{"agent":{"custom":{"model":"foreign/model"}},"mcp":{"foreign-srv":{"type":"local","command":["true"]}},"provider":{"foreign":{"apiKey":"keep-me"}}}' > "$HOME/.config/opencode/opencode.json"
+          node adapters/opencode/install.mjs --dry-run
+          node adapters/claude/install.mjs --dry-run
+          node adapters/antigravity/install.mjs --dry-run
+          cd "$RUNNER_TEMP/pantheon-project"
+          node "$GITHUB_WORKSPACE/adapters/claude/install.mjs" --local --dry-run
+          node "$GITHUB_WORKSPACE/adapters/antigravity/install.mjs" --local --dry-run
+          test ! -e .claude
+          test ! -e .agent
+          test ! -e .mcp.json
+          test ! -e AGENTS.md
+          cd "$GITHUB_WORKSPACE"
+          ! grep -q '"apollo"' "$HOME/.config/opencode/opencode.json"
+      - name: Guard pinned Playwright and free defaults
+        run: |
+          ! grep -R "@playwright/mcp@latest" adapters
+          ! grep -R "openrouter/~anthropic" adapters
+          grep -R "@playwright/mcp@0.0.87" adapters/opencode/overlay.json adapters/claude/mcp.overlay.json adapters/antigravity/mcp.overlay.json
+          grep -R "muse-ember-1.1-free" adapters/opencode/overlay.json

@@ -6,16 +6,41 @@ permission:
     "*": deny
     "**/*.css": allow
     "**/*.scss": allow
-    "**/styles/**": allow
-    "**/components/**": allow
-    "**/views/**": allow
-    "**/templates/**": allow
+    "**/*.sass": allow
+    "**/*.less": allow
+    "**/*.html": allow
+    "**/*.htm": allow
+    "**/components/**/*.css": allow
+    "**/components/**/*.scss": allow
+    "**/components/**/*.html": allow
+    "**/views/**/*.css": allow
+    "**/views/**/*.scss": allow
+    "**/views/**/*.html": allow
+    "**/templates/**/*.css": allow
+    "**/templates/**/*.scss": allow
+    "**/templates/**/*.html": allow
+    "**/styles/**/*.css": allow
+    "**/styles/**/*.scss": allow
   bash: deny
   task: deny
   write:
     "**/*.css": allow
     "**/*.scss": allow
-    "**/styles/**": allow
+    "**/*.sass": allow
+    "**/*.less": allow
+    "**/*.html": allow
+    "**/*.htm": allow
+    "**/components/**/*.css": allow
+    "**/components/**/*.scss": allow
+    "**/components/**/*.html": allow
+    "**/views/**/*.css": allow
+    "**/views/**/*.scss": allow
+    "**/views/**/*.html": allow
+    "**/templates/**/*.css": allow
+    "**/templates/**/*.scss": allow
+    "**/templates/**/*.html": allow
+    "**/styles/**/*.css": allow
+    "**/styles/**/*.scss": allow
 ---
 
 # Pantheon Apollo — UI/UX
@@ -53,4 +78,4 @@ Cuando Playwright MCP esté disponible, verificar el resultado visual real (capt
 
 ## Alcance
 
-Edita vistas, templates y estilos. No modifica dominio, persistencia ni lógica de aplicación; eso pertenece a otros agentes (p. ej. `pantheon-vulcan`).
+Edita vistas, templates y estilos. No modifica dominio, persistencia ni lógica de aplicación; eso pertenece a otros agentes (p. ej. `@vulcan`).
