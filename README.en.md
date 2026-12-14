@@ -42,6 +42,20 @@ The OpenCode and Claude Code installers are pure Node (>= 20), with no external 
 
 Common requirements: a clone/copy of this repository on disk for every route. The OpenCode and Claude Code installer routes also need Node.js >= 20. The Antigravity manual route needs neither Node nor the `agy` CLI.
 
+## Prerequisite: gentle-ai
+
+Pantheon does **not** replace gentle-ai — it builds on top of it. For the OpenCode route, gentle-ai is required first: it provides `~/.config/opencode/opencode.json`, the orchestrator, the review lenses, the native agents, and the `engram`, `context7`, and `codegraph` MCP registrations the Pantheon agents use. Without gentle-ai, Pantheon installs nothing in OpenCode (the installer exits with an error and writes nothing).
+
+**Install manual (faithful summary of the official site):**
+
+- **Official site:** <https://gentlemanprogramming.com/> — the full stack (Gentle AI, Engram, Gentle Shell, Guardian Angel) and its documentation.
+- **Repository:** <https://github.com/Gentleman-Programming/gentle-ai> — MIT source code and detailed per-OS steps.
+- **macOS / Linux:** `brew install gentleman-programming/tap/gentle-ai`. Requirements: Node.js 18+ and npm, Git 2.38+, and your coding agent (OpenCode, Claude Code, etc.) already on your `PATH`.
+- **Windows:** builds from source with Go (never from an unsigned download). Requirements: Node.js 18+ and npm, Git 2.38+, Go 1.25.10+, and your agent already on your `PATH`. Follow the Windows build steps in the repository.
+- **After installing**, run `gentle-ai` and pick your agents and preset: gentle-ai configures the agents you already have; it never installs one for you.
+
+> If gentle-ai is already working in your OpenCode — the usual case after a normal install — there is nothing else to do: go straight to your adapter's quickstart.
+
 ## Quickstart
 
 ### OpenCode
@@ -196,6 +210,10 @@ No. The OpenCode and Claude Code installers back up each file they are about to 
 **How do I know it worked?**
 
 Run the verification steps for your route above. For OpenCode and Claude Code: the five agent definitions exist, the MCP config lists `playwright`, instruction markdown contains the `PANTHEON:START` block, and dated backups were created. For Antigravity: the merged servers are listed by `agy mcp list` (if you have `agy`) or in Antigravity's MCP view — agents not being listed yet is expected today, as described in the manual steps. In OpenCode, run `/reload` and delegate a small read-only task to `@minerva` (for example: "locate where X is defined") to see it answer with `path:line` references only.
+
+## Credits
+
+Pantheon stands on a foundation that is not ours: **[gentle-ai](https://github.com/Gentleman-Programming/gentle-ai)** and its **[Gentleman Programming](https://gentlemanprogramming.com/)** ecosystem, created by **Alan Buscaglia** and a community of thousands of developers. The ODD workflow, Engram-backed memory, curated skills, and evidence-based review that Zeus and the other Pantheon gods build on all come from them. Thank you for opening the path — this project is a respectful extension of that work, not a replacement.
 
 ## License and distribution
 
