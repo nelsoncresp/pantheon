@@ -1,9 +1,9 @@
 <div align="center">
 
-# 🏛️ Pantheon
+# Pantheon
 
-[![Español 🇪🇸](https://img.shields.io/badge/🇪🇸_Español-README.md-blue?style=for-the-badge)](README.md)
-[![English 🇬🇧](https://img.shields.io/badge/🇬🇧_English-README.en.md-lightgrey?style=for-the-badge)](README.en.md)
+[![Español ](https://img.shields.io/badge/_Español-README.md-blue?style=for-the-badge)](README.md)
+[![English ](https://img.shields.io/badge/_English-README.en.md-lightgrey?style=for-the-badge)](README.en.md)
 
 ![Version](https://img.shields.io/badge/version-1.0.0-2ea44f?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
@@ -95,9 +95,9 @@ Windows PowerShell:
 ```powershell
 cd C:\path\to\Agents-nel
 node adapters/claude/install.mjs --dry-run
-node adapters/claude/install.mjs          # global: ~/.claude
+node adapters/claude/install.mjs # global: ~/.claude
 # or, inside your project:
-node adapters/claude/install.mjs --local  # local: ./.claude + ./.mcp.json
+node adapters/claude/install.mjs --local # local: ./.claude + ./.mcp.json
 ```
 
 macOS / Linux:
@@ -105,9 +105,9 @@ macOS / Linux:
 ```bash
 cd ~/path/to/Agents-nel
 node adapters/claude/install.mjs --dry-run
-node adapters/claude/install.mjs          # global: ~/.claude
+node adapters/claude/install.mjs # global: ~/.claude
 # or, inside your project:
-node adapters/claude/install.mjs --local  # local: ./.claude + ./.mcp.json
+node adapters/claude/install.mjs --local # local: ./.claude + ./.mcp.json
 ```
 
 Verification:
@@ -158,8 +158,8 @@ Claude Code:
 
 ```powershell
 node adapters/claude/uninstall.mjs --dry-run
-node adapters/claude/uninstall.mjs          # global: ~/.claude
-node adapters/claude/uninstall.mjs --local  # local: ./.claude + ./.mcp.json
+node adapters/claude/uninstall.mjs # global: ~/.claude
+node adapters/claude/uninstall.mjs --local # local: ./.claude + ./.mcp.json
 ```
 
 Antigravity (manual route):
@@ -222,22 +222,22 @@ Pantheon is released under the MIT License — see [LICENSE](LICENSE). The curre
 ## Repository architecture
 
 ```
-core/                            # CLI-agnostic source of truth (pure Markdown)
-  agents/                        # zeus.md, apollo.md, minerva.md, mars.md, vulcan.md (no pantheon- prefix)
-  skills/
-    pantheon-token-hygiene/      # SKILL.md
-    pantheon-visual-audit/       # SKILL.md
+core/ # CLI-agnostic source of truth (pure Markdown)
+ agents/ # zeus.md, apollo.md, minerva.md, mars.md, vulcan.md (no pantheon- prefix)
+ skills/
+ pantheon-token-hygiene/ # SKILL.md
+ pantheon-visual-audit/ # SKILL.md
 adapters/
-  opencode/                      # overlay.json, AGENTS.pantheon.md, install.mjs, uninstall.mjs
-  claude/                        # mcp.overlay.json, CLAUDE.pantheon.md, install.mjs, uninstall.mjs
-  antigravity/                   # mcp.overlay.json (manual route), AGENTS.pantheon.md, install.mjs + uninstall.mjs (experimental, not supported)
+ opencode/ # overlay.json, AGENTS.pantheon.md, install.mjs, uninstall.mjs
+ claude/ # mcp.overlay.json, CLAUDE.pantheon.md, install.mjs, uninstall.mjs
+ antigravity/ # mcp.overlay.json (manual route), AGENTS.pantheon.md, install.mjs + uninstall.mjs (experimental, not supported)
 scripts/
-  doctor.mjs                     # read-only verification (node scripts/doctor.mjs)
-SPEC.md                          # design spec
-README.md                        # this guide
-CHANGELOG.md                     # release notes
-LICENSE                          # MIT
-VERSION                          # current version
+ doctor.mjs # read-only verification (node scripts/doctor.mjs)
+SPEC.md # design spec
+README.md # this guide
+CHANGELOG.md # release notes
+LICENSE # MIT
+VERSION # current version
 ```
 
 - **`core/`** is Markdown (with one OpenCode carryover, below). Agent files carry no `pantheon-` prefix (plain `apollo.md`); skills keep the `pantheon-` prefix to avoid collisions with gentle-ai skills. Agent files include an OpenCode-style `permission:` frontmatter block, copied verbatim to the other CLIs: Claude Code and Antigravity do not translate or enforce it.
