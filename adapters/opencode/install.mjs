@@ -100,6 +100,8 @@ function main() {
     log(`${dryRun ? "[dry-run] " : ""}agent ${name} ${config.agent[name] ? "(upsert)" : ""}`);
   }
 
+  if (overlay.default_agent) config.default_agent = overlay.default_agent;
+
   config.mcp ??= {};
   if (config.mcp.servers?.codegraph) {
     config.mcp.codegraph = { ...config.mcp.servers.codegraph, ...config.mcp.codegraph, disabled: false };
