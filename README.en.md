@@ -50,8 +50,11 @@ Pantheon does **not** replace gentle-ai — it builds on top of it. For the Open
 
 - **Official site:** <https://gentlemanprogramming.com/> — the full stack (Gentle AI, Engram, Gentle Shell, Guardian Angel) and its documentation.
 - **Repository:** <https://github.com/Gentleman-Programming/gentle-ai> — MIT source code and detailed per-OS steps.
-- **macOS / Linux:** `brew install gentleman-programming/tap/gentle-ai`. Requirements: Node.js 18+ and npm, Git 2.38+, and your coding agent (OpenCode, Claude Code, etc.) already on your `PATH`.
-- **Windows:** builds from source with Go (never from an unsigned download). Requirements: Node.js 18+ and npm, Git 2.38+, Go 1.25.10+, and your agent already on your `PATH`. Follow the Windows build steps in the repository.
+- **macOS (Homebrew):** `brew install gentleman-programming/tap/gentle-ai`
+- **macOS / Linux (curl):** `curl -fsSL https://raw.githubusercontent.com/Gentleman-Programming/gentle-ai/main/scripts/install.sh | bash` — installs the stable release and adds its directory to your shell `PATH` if needed.
+- **Windows (PowerShell, from source):** `go install github.com/gentleman-programming/gentle-ai/v5/cmd/gentle-ai@v5.2.0` — official Windows binaries and Scoop are temporarily unavailable until publicly trusted Authenticode signing is enforced; on Windows it installs (and upgrades) from source with Go. `go install` never changes your `PATH`: if `gentle-ai` is not found afterwards, add `$(go env GOPATH)/bin` (or your `GOBIN`) once and open a new terminal.
+- **Beta channel (any OS with Go):** `curl -fsSL https://raw.githubusercontent.com/Gentleman-Programming/gentle-ai/main/scripts/install.sh | bash -s -- --channel beta` on macOS/Linux, or the equivalent `go install` on Windows.
+- **General requirements:** Node.js 18+ and npm, Git 2.38+, your coding agent (OpenCode, Claude Code, etc.) already on your `PATH`, plus Go 1.25.10+ on Windows.
 - **After installing**, run `gentle-ai` and pick your agents and preset: gentle-ai configures the agents you already have; it never installs one for you.
 
 > If gentle-ai is already working in your OpenCode — the usual case after a normal install — there is nothing else to do: go straight to your adapter's quickstart.

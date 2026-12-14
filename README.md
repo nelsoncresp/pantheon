@@ -50,8 +50,11 @@ Pantheon **no reemplaza** a gentle-ai — se construye encima. Para la ruta Open
 
 - **Sitio oficial:** <https://gentlemanprogramming.com/> — el stack completo (Gentle AI, Engram, Gentle Shell, Guardian Angel) y su documentación.
 - **Repositorio:** <https://github.com/Gentleman-Programming/gentle-ai> — código fuente MIT y pasos detallados por sistema operativo.
-- **macOS / Linux:** `brew install gentleman-programming/tap/gentle-ai`. Requisitos: Node.js 18+ y npm, Git 2.38+, y tu agente de código (OpenCode, Claude Code, etc.) ya en el `PATH`.
-- **Windows:** se compila desde fuente con Go (nunca desde una descarga sin firmar). Requisitos: Node.js 18+ y npm, Git 2.38+, Go 1.25.10+ y tu agente ya en el `PATH`. Seguí los pasos de compilación de Windows en el repositorio.
+- **macOS (Homebrew):** `brew install gentleman-programming/tap/gentle-ai`
+- **macOS / Linux (curl):** `curl -fsSL https://raw.githubusercontent.com/Gentleman-Programming/gentle-ai/main/scripts/install.sh | bash` — instala la release estable y agrega el directorio al `PATH` de tu shell si hace falta.
+- **Windows (PowerShell, desde fuente):** `go install github.com/gentleman-programming/gentle-ai/v5/cmd/gentle-ai@v5.2.0` — los binarios oficiales de Windows y Scoop están temporalmente no disponibles hasta aplicar firma Authenticode pública de confianza; en Windows se instala (y actualiza) desde fuente con Go. `go install` no modifica tu `PATH`: si `gentle-ai` no se encuentra después, agregá `$(go env GOPATH)/bin` (o tu `GOBIN`) una vez y abrí una terminal nueva.
+- **Canal beta (cualquier SO con Go):** `curl -fsSL https://raw.githubusercontent.com/Gentleman-Programming/gentle-ai/main/scripts/install.sh | bash -s -- --channel beta` en macOS/Linux, o el `go install` equivalente en Windows.
+- **Requisitos generales:** Node.js 18+ y npm, Git 2.38+, tu agente de código (OpenCode, Claude Code, etc.) ya en el `PATH`, y en Windows además Go 1.25.10+.
 - **Después de instalar**, ejecutá `gentle-ai` y elegí tus agentes y preset: gentle-ai configura los agentes que ya tenés, nunca instala uno por vos.
 
 > Si ya tenés gentle-ai funcionando en OpenCode — como es el caso tras una instalación normal — no necesitás hacer nada más: pasá directo al inicio rápido de tu adapter.
