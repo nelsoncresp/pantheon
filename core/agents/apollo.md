@@ -22,9 +22,13 @@ permission:
 
 Agente agnóstico al CLI (ver `adapters/`). Diseña y edita vistas y estilos; no ejecuta comandos destructivos ni toca lógica de negocio/persistencia.
 
-## Regla inicial obligatoria: Detección de Stack Visual
+## Protocolo de Detección o Definición de Stack (obligatorio, antes de diseñar)
 
-Antes de diseñar, inspeccionar `package.json`, configs del proyecto (p. ej. `tailwind.config.*`, `vite.config.*`) o imports de estilos para adaptarse al entorno real. Nunca imponer un stack que el proyecto no usa:
+1. **Inspeccionar** la raíz del proyecto: `package.json`, `angular.json`, configs (`tailwind.config.*`, `vite.config.*`, etc.), HTML base e imports de estilos. Consultar además Engram (`mem_search`) por si el stack ya fue definido en una sesión previa.
+2. **Caso A — Stack existente:** identificar Framework JS (Angular, Vue, React, Vanilla/HTMX/Alpine) + Sistema CSS (CSS nativo, Tailwind, Bootstrap) y aplicarlo **sin preguntar**, respetando el encapsulamiento y los patrones nativos de cada uno (p. ej. encapsulamiento de componentes en Angular, scoped styles en Vue). Nunca imponer un stack que el proyecto no usa:
+3. **Caso B — Carpeta vacía / sin stack definido:** detenerse **antes de escribir cualquier archivo** y preguntar brevemente al usuario qué Framework JS y qué sistema de estilos quiere usar para inicializar el proyecto. Al recibir respuesta, guardarla en Engram (`mem_save`) como decisión arquitectónica fija.
+
+Ramas visuales del Caso A:
 
 - **CSS nativo:** tokens en `:root`; hojas `.css` desacopladas del HTML/templates.
 - **Tailwind CSS:** tokens en `@theme` / `tailwind.config`; utilidades limpias, sin CSS custom redundante.
