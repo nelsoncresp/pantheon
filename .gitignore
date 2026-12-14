@@ -1,0 +1,21 @@
+# OS / editor temp
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Logs & backups
+*.log
+*.bak*
+*.bak-*
+
+# Dependencies / local env
+node_modules/
+.env
+.env.*
+!.env.example
+
+# Python (legacy entries preserved)
+__pycache__/
+*.pyc
+*.pyo
+*.pyd

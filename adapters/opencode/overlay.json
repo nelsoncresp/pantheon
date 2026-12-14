@@ -1,0 +1,39 @@
+{
+  "mcp": {
+    "playwright": {
+      "type": "local",
+      "command": ["npx", "-y", "@playwright/mcp@latest"],
+      "enabled": true
+    }
+  },
+  "agent": {
+    "apollo": {
+      "model": null,
+      "permission": {
+        "edit": {
+          "*": "deny",
+          "**/*.css": "allow",
+          "**/*.scss": "allow",
+          "**/styles/**": "allow",
+          "**/components/**": "allow",
+          "**/views/**": "allow",
+          "**/templates/**": "allow"
+        },
+        "bash": "deny",
+        "task": "deny"
+      }
+    },
+    "minerva": {
+      "model": null,
+      "permission": { "edit": "deny", "write": "deny", "bash": "deny", "task": "deny" }
+    },
+    "mars": {
+      "model": null,
+      "permission": { "edit": "deny", "write": "deny", "bash": "allow", "task": "deny" }
+    },
+    "vulcan": {
+      "model": null,
+      "permission": { "edit": "allow", "write": "allow", "bash": "allow", "task": "deny" }
+    }
+  }
+}
