@@ -1,40 +1,52 @@
-# Pantheon
+<div align="center">
 
-Modular extension built **on top of gentle-ai** for OpenCode, Claude Code, and Antigravity. Pantheon does not replace gentle-ai — it adds a primary orchestrator (`zeus`) plus four specialized agents (`apollo`, `minerva`, `mars`, `vulcan`) and two skills (`pantheon-token-hygiene`, `pantheon-visual-audit`) for visual design, context mapping, QA, and strict implementation work.
+# 🏛️ Pantheon
 
-This repository contains no application or frontend. It is a configuration package: small Node installers that merge Pantheon agents, skills, and MCP servers into the config of the CLI you already use (OpenCode and Claude Code). Antigravity is a manual route with no supported Pantheon installer: see "Antigravity" below.
+[![Español 🇪🇸](https://img.shields.io/badge/🇪🇸_Español-README.md-blue?style=for-the-badge)](README.md)
+[![English 🇬🇧](https://img.shields.io/badge/🇬🇧_English-README.en.md-lightgrey?style=for-the-badge)](README.en.md)
 
-## Agents
+![Version](https://img.shields.io/badge/version-1.0.0-2ea44f?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
+![Node](https://img.shields.io/badge/node-%3E%3D20-339933?style=flat-square&logo=node.js)
+![Agents](https://img.shields.io/badge/agentes-5%20%7C%20zeus%20%2B%204-gold?style=flat-square)
 
-| Agent | Invoke when | Notes |
+</div>
+
+Extensión modular construida **sobre gentle-ai** para OpenCode, Claude Code y Antigravity. Pantheon no reemplaza a gentle-ai — agrega un orquestador primario (`zeus`) más cuatro agentes especializados (`apollo`, `minerva`, `mars`, `vulcan`) y dos skills (`pantheon-token-hygiene`, `pantheon-visual-audit`) para diseño visual, mapeo de contexto, QA e implementación estricta.
+
+Este repositorio no contiene ninguna aplicación ni frontend. Es un paquete de configuración: pequeños instaladores en Node que fusionan los agentes, skills y servidores MCP de Pantheon en la config del CLI que ya usás (OpenCode y Claude Code). Antigravity es una ruta manual sin instalador Pantheon soportado: ver «Antigravity» abajo.
+
+## ⚡ Agentes
+
+| Agente | Invocar cuando | Notas |
 |---|---|---|
-| `@apollo` | Any UI/UX, view, or style decision | Stack detection first (native CSS `:root` tokens / Tailwind `@theme` / Bootstrap `--bs-*`); zero inline styles; high contrast; mobile-first; Playwright visual audit when available. In OpenCode its edit permission is extension-scoped (style/template files only, never logic files such as `.ts`/`.js`) |
-| `@minerva` | Locating files, symbols, or contracts before reading | Read-only (`write`/`edit`/`bash` denied); Engram + Codegraph first; returns only `path:line` and summarized contracts |
-| `@mars` | QA after UI/flow changes, E2E or visual checks | Read-only on production code; reports only `[PASS]`/`[FAIL]` with `file:line`, logs truncated to 20 lines. In OpenCode its `bash` permission is an allowlist (`npx playwright*`, `npm test*`, `npm run test*`, `node --test*`), not unrestricted |
-| `@vulcan` | Implementing code | Read/edit/write; zero inline comments or emojis; strict data/services/views separation; respects Apollo's visual tokens and detected stack |
+| `@apollo` 🎨 | Cualquier decisión de UI/UX, vista o estilo | Detección de stack primero (tokens CSS `:root` / Tailwind `@theme` / Bootstrap `--bs-*`); cero estilos inline; alto contraste; mobile-first; auditoría visual con Playwright cuando esté disponible. En OpenCode su permiso de edición está acotado por extensión (solo archivos de estilo/template, nunca lógica como `.ts`/`.js`) |
+| `@minerva` 🔍 | Localizar archivos, símbolos o contratos antes de leer | Solo lectura (`write`/`edit`/`bash` denegados); Engram + Codegraph primero; devuelve solo `path:line` y contratos resumidos |
+| `@mars` 🛡️ | QA tras cambios de UI/flujos, E2E o chequeos visuales | Solo lectura sobre código de producción; reporta solo `[PASS]`/`[FAIL]` con `archivo:línea`, logs truncados a 20 líneas. En OpenCode su `bash` es una allowlist (`npx playwright*`, `npm test*`, `npm run test*`, `node --test*`), no irrestricto |
+| `@vulcan` 🔨 | Implementar código | Lectura/edición/escritura; cero comentarios inline y cero emojis; separación estricta datos/servicios/vistas; respeta los tokens visuales de Apollo y el stack detectado |
 
 Skills:
 
-- `pantheon-token-hygiene` (mandatory) — query Engram (`mem_search`) and Codegraph before broad file reads, answer in telegraphic style, truncate logs/tests to the last 20 lines, and save key decisions to Engram at close.
-- `pantheon-visual-audit` — Playwright MCP audit protocol used by `@apollo` and `@mars`: reuse an already-running dev server or start one non-blocking, inspect viewports 375x812 and 1440x900, accessibility tree before screenshots, telegraphic findings.
+- 🪙 `pantheon-token-hygiene` (obligatoria) — consultar Engram (`mem_search`) y Codegraph antes de lecturas amplias, responder en estilo telegráfico, truncar logs/tests a las últimas 20 líneas y guardar las decisiones clave en Engram al cerrar.
+- 👁️ `pantheon-visual-audit` — protocolo de auditoría con Playwright MCP usado por `@apollo` y `@mars`: reutilizar un servidor de desarrollo ya activo o arrancar uno no bloqueante, inspeccionar viewports 375x812 y 1440x900, árbol de accesibilidad antes que capturas, hallazgos telegráficos.
 
-## Which adapter do I use?
+## 🧭 ¿Qué adapter uso?
 
-| Your CLI | Route | gentle-ai needed first? |
+| Tu CLI | Ruta | ¿gentle-ai primero? |
 |---|---|---|
-| OpenCode | `adapters/opencode/install.mjs` | Yes — it creates `opencode.json` |
+| OpenCode | `adapters/opencode/install.mjs` | Sí — crea `opencode.json` |
 | Claude Code | `adapters/claude/install.mjs` | No |
-| Antigravity | Manual — merge `adapters/antigravity/mcp.overlay.json` into `~/.gemini/config/mcp_config.json` (no Pantheon installer, no extra installs) | No |
+| Antigravity | Manual — fusionar `adapters/antigravity/mcp.overlay.json` en `~/.gemini/config/mcp_config.json` (sin instalador Pantheon, sin instalaciones extras) | No |
 
-The OpenCode and Claude Code installers are pure Node (>= 20), with no external dependencies. Their status differs: OpenCode is verified end-to-end; the Claude Code installer exists but was not verified with a live Claude CLI in the audit. Antigravity has no supported installer route — `adapters/antigravity/install.mjs` exists in the repo but is experimental and not supported; use the manual steps below.
+Los instaladores de OpenCode y Claude Code son Node puro (>= 20), sin dependencias externas. Su estado difiere: OpenCode está verificado de punta a punta; el instalador de Claude Code existe, pero no fue verificado con un CLI de Claude en vivo durante la auditoría. Antigravity no tiene ruta de instalador soportada — `adapters/antigravity/install.mjs` existe en el repo pero es experimental y no soportado; usá los pasos manuales siguientes.
 
-Common requirements: a clone/copy of this repository on disk for every route. The OpenCode and Claude Code installer routes also need Node.js >= 20. The Antigravity manual route needs neither Node nor the `agy` CLI.
+Requisitos comunes: una copia de este repositorio en disco para cada ruta. Las rutas de instalador de OpenCode y Claude Code también necesitan Node.js >= 20. La ruta manual de Antigravity no necesita ni Node ni el CLI `agy`.
 
-## Quickstart
+## 🚀 Inicio rápido
 
 ### OpenCode
 
-Requirements: gentle-ai installed first (it provides `~/.config/opencode/opencode.json`, the orchestrator, review lenses, and native agents — Pantheon never overwrites them). If `opencode.json` is missing, the installer exits with an error saying so and writes nothing.
+Requisitos: gentle-ai instalado primero (provee `~/.config/opencode/opencode.json`, el orquestador, lentes de revisión y agentes nativos — Pantheon nunca los sobrescribe). Si falta `opencode.json`, el instalador sale con error diciéndolo y no escribe nada.
 
 Windows PowerShell:
 
@@ -52,17 +64,17 @@ node adapters/opencode/install.mjs --dry-run
 node adapters/opencode/install.mjs
 ```
 
-Verification:
+Verificación:
 
-1. `~/.config/opencode/opencode.json` now contains `agent.apollo`, `agent.minerva`, `agent.mars`, and `agent.vulcan`, plus a backup file named `opencode.json.bak-<timestamp>` next to it.
-2. `~/.config/opencode/skills/` contains the linked `pantheon-token-hygiene` and `pantheon-visual-audit` skills.
-3. `~/.config/opencode/AGENTS.md` contains the `<!-- PANTHEON:START -->` block.
+1. `~/.config/opencode/opencode.json` ahora contiene `agent.apollo`, `agent.minerva`, `agent.mars` y `agent.vulcan`, más un backup `opencode.json.bak-<timestamp>` al lado.
+2. `~/.config/opencode/skills/` contiene las skills enlazadas `pantheon-token-hygiene` y `pantheon-visual-audit`.
+3. `~/.config/opencode/AGENTS.md` contiene el bloque `<!-- PANTHEON:START -->`.
 
-Next step: in OpenCode run `/reload` — that reloads the config in the running session. Do **not** restart OpenCode. Then ask the orchestrator to delegate to `@minerva`, `@apollo`, `@mars`, or `@vulcan`.
+Paso siguiente: en OpenCode ejecutá `/reload` — recarga la config en la sesión activa. **No** reinicies OpenCode. Después pedile al orquestador que delegue en `@minerva`, `@apollo`, `@mars` o `@vulcan`.
 
 ### Claude Code
 
-Requirements: Claude Code installed. The installer works globally (default, `~/.claude`) or per project with `--local` (`./.claude` in the current directory).
+Requisitos: Claude Code instalado. El instalador funciona global (default, `~/.claude`) o por proyecto con `--local` (`./.claude` en el directorio actual).
 
 Windows PowerShell:
 
@@ -70,7 +82,7 @@ Windows PowerShell:
 cd C:\path\to\Agents-nel
 node adapters/claude/install.mjs --dry-run
 node adapters/claude/install.mjs          # global: ~/.claude
-# or, inside your project:
+# o, dentro de tu proyecto:
 node adapters/claude/install.mjs --local  # local: ./.claude + ./.mcp.json
 ```
 
@@ -80,44 +92,44 @@ macOS / Linux:
 cd ~/path/to/Agents-nel
 node adapters/claude/install.mjs --dry-run
 node adapters/claude/install.mjs          # global: ~/.claude
-# or, inside your project:
+# o, dentro de tu proyecto:
 node adapters/claude/install.mjs --local  # local: ./.claude + ./.mcp.json
 ```
 
-Verification:
+Verificación:
 
-1. `agents/apollo.md`, `agents/minerva.md`, `agents/mars.md`, and `agents/vulcan.md` exist under the target `.claude/agents/` folder.
-2. The MCP config (`~/.claude.json` globally, `./.mcp.json` with `--local`) contains `mcpServers` entries for `engram`, `context7`, `codegraph`, and `playwright`.
-3. `.claude/CLAUDE.md` contains the `<!-- PANTHEON:START -->` block, and dated `.bak-<timestamp>` backups were created for every pre-existing file that was replaced.
+1. `agents/apollo.md`, `agents/minerva.md`, `agents/mars.md` y `agents/vulcan.md` existen en la carpeta `.claude/agents/` destino.
+2. La config MCP (`~/.claude.json` global, `./.mcp.json` con `--local`) contiene entradas `mcpServers` para `engram`, `context7`, `codegraph` y `playwright`.
+3. `.claude/CLAUDE.md` contiene el bloque `<!-- PANTHEON:START -->`, y se crearon backups fechados `.bak-<timestamp>` de cada archivo preexistente reemplazado.
 
-Next step: start a new Claude Code session (global install: from any directory; local install: from the project directory) and ask it to delegate to the Pantheon subagents.
+Paso siguiente: iniciá una sesión nueva de Claude Code (instalación global: desde cualquier directorio; local: desde el directorio del proyecto) y pedile delegar en los subagentes Pantheon.
 
 ### Antigravity
 
-Manual route, in 4 steps — no Pantheon installer and no extra installs. Do not use `adapters/antigravity/install.mjs` as a supported route: that installer exists in the repo but is experimental and not supported. The Antigravity CLI (`agy`) is not a requirement either: without it, editing the JSON by hand is enough.
+Ruta manual, en 4 pasos — sin instalador Pantheon y sin instalaciones extras. No uses `adapters/antigravity/install.mjs` como ruta soportada: ese instalador existe en el repo pero es experimental y no soportado. El CLI de Antigravity (`agy`) tampoco es requisito: sin él, editar el JSON a mano alcanza.
 
-1. **Merge the MCP overlay (verified path).** Open or create `~/.gemini/config/mcp_config.json` (Windows: `%USERPROFILE%\.gemini\config\mcp_config.json`). Merge the contents of `adapters/antigravity/mcp.overlay.json` — the `mcpServers` entries for `engram`, `context7`, `codegraph`, and `playwright` — into the existing `mcpServers` object in that file (create `mcpServers` if it is absent). Merge, do not overwrite: servers already configured there stay untouched. This `config/` location is the only MCP path verified in the audit.
-2. **Verify the MCP servers.** If you already have `agy`, run `agy mcp list` and confirm the merged servers are listed as enabled. Otherwise open Antigravity and check its MCP servers there.
-3. **Copy the agents and skills.** Copy `core/agents/*.md` (`apollo.md`, `minerva.md`, `mars.md`, `vulcan.md`) and `core/skills/pantheon-*` to wherever your Antigravity installation reads agents and skills, according to its own documentation. No agent path is confirmed here: in the audit, `agy agents` listed no agents from any of the candidate locations tested.
-4. **Treat missing agents as expected, not as your error.** If your Antigravity does not list the copied agents, that matches the audit result described above; it is not a mistake in your copy step. Only the MCP merge in step 1 is verified today.
+1. **Fusioná el overlay MCP (ruta verificada).** Abrí o creá `~/.gemini/config/mcp_config.json` (Windows: `%USERPROFILE%\.gemini\config\mcp_config.json`). Fusioná el contenido de `adapters/antigravity/mcp.overlay.json` — las entradas `mcpServers` de `engram`, `context7`, `codegraph` y `playwright` — en el objeto `mcpServers` existente de ese archivo (creá `mcpServers` si está ausente). Fusionar, no sobrescribir: los servidores ya configurados ahí quedan intactos. Esta ubicación `config/` es la única ruta MCP verificada en la auditoría.
+2. **Verificá los servidores MCP.** Si ya tenés `agy`, ejecutá `agy mcp list` y confirmá que los servidores fusionados aparecen habilitados. Si no, abrí Antigravity y revisá sus servidores MCP ahí.
+3. **Copiá agentes y skills.** Copiá `core/agents/*.md` (`apollo.md`, `minerva.md`, `mars.md`, `vulcan.md`) y `core/skills/pantheon-*` donde tu instalación de Antigravity lea agentes y skills, según su propia documentación. Ninguna ruta de agentes está confirmada acá: en la auditoría, `agy agents` no listó agentes desde ninguna de las ubicaciones candidatas probadas.
+4. **Tratá los agentes ausentes como esperado, no como tu error.** Si tu Antigravity no lista los agentes copiados, eso coincide con el resultado de la auditoría descripto arriba; no es un error en tu copia. Hoy lo único verificado de esta ruta es la fusión MCP del paso 1.
 
-Caveat — `permission:` frontmatter: the files in `core/agents/` carry an OpenCode-style `permission:` block. On this route it is copied verbatim: Antigravity does not enforce or translate it, so those permission restrictions do not apply here.
+Aclaración — frontmatter `permission:`: los archivos de `core/agents/` llevan un bloque `permission:` estilo OpenCode. En esta ruta se copia verbatim: Antigravity no lo aplica ni lo traduce, así que esas restricciones de permisos no aplican acá.
 
-## What the installers do
+## 🛠️ Qué hacen los instaladores
 
-The OpenCode and Claude Code installers follow the same contract:
+Los instaladores de OpenCode y Claude Code siguen el mismo contrato:
 
-1. **Dry-run first.** `--dry-run` prints every intended change and writes nothing — it creates no files and no directories.
-2. **Dated backup before touching anything.** Every file about to be overwritten or deleted (configs, agents, skills, instruction files) is first copied to `<name>.bak-<ISO timestamp>` next to the original.
-3. **Non-destructive merge.** Foreign keys, native agents, providers, and API keys already in your config are preserved. For MCP servers, the overlay only fills in what is missing: a `command`, `args`, or `url` you customized yourself always wins over the overlay. In OpenCode, agent permissions are deep-merged, so existing permission keys are not lost.
-4. **Idempotent.** Re-running an installer (for example after a gentle-ai update) updates only Pantheon-owned entries and never duplicates instruction blocks.
-5. **OpenCode only:** the buggy `mcp.servers.codegraph` nesting is migrated to a direct `mcp.codegraph` entry with `disabled: false`.
+1. 🧪 **Dry-run primero.** `--dry-run` imprime cada cambio previsto y no escribe nada — no crea archivos ni directorios.
+2. 💾 **Backup fechado antes de tocar nada.** Cada archivo a sobrescribir o borrar (configs, agentes, skills, archivos de instrucciones) se copia primero a `<nombre>.bak-<timestamp ISO>` junto al original.
+3. 🔀 **Fusión no destructiva.** Las claves ajenas, agentes nativos, providers y claves API ya presentes en tu config se preservan. Para servidores MCP, el overlay solo completa lo que falta: un `command`, `args` o `url` personalizado por vos siempre gana sobre el overlay. En OpenCode, los permisos de agentes se fusionan en profundidad, así que las claves de permisos existentes no se pierden.
+4. 🔁 **Idempotente.** Reejecutar un instalador (por ejemplo tras actualizar gentle-ai) actualiza solo las entradas propias de Pantheon y nunca duplica bloques de instrucciones.
+5. 🧩 **Solo OpenCode:** el anidamiento defectuoso `mcp.servers.codegraph` se migra a una entrada directa `mcp.codegraph` con `disabled: false`.
 
-Invalid JSON in an existing config is a clean failure for the OpenCode and Claude Code installers: the installer prints `ERROR: Invalid JSON in <path>. Fix the file and re-run.` and exits with code 1, without a stack trace. Fix the JSON and re-run; installs are safe to repeat. The Antigravity manual route has no installer running this check — if your merged JSON is invalid, fix it by hand before verifying the MCP list.
+Un JSON inválido en una config existente es un fallo limpio para los instaladores de OpenCode y Claude Code: el instalador imprime `ERROR: Invalid JSON in <path>. Fix the file and re-run.` y sale con código 1, sin stack trace. Corregí el JSON y volvé a ejecutar; repetir la instalación es seguro. La ruta manual de Antigravity no tiene instalador que haga este chequeo — si tu JSON fusionado es inválido, corregilo a mano antes de verificar la lista MCP.
 
-## Uninstall
+## 🗑️ Desinstalar
 
-The OpenCode and Claude Code adapters ship a symmetric `uninstall.mjs` next to their installer. It removes only Pantheon-owned entries — the Pantheon agents, the MCP servers from that adapter's overlay, the linked `pantheon-*` skills, and the `<!-- PANTHEON:START -->` block — while foreign keys, agents, providers, and credentials in your config stay untouched. Every file is backed up to a dated `.bak-<timestamp>` copy before it is modified or deleted, and `--dry-run` prints every intended change while writing nothing. Use the same flag you used at install time (`--local` for per-project installs). The Antigravity manual route has no supported uninstaller command; remove it by hand as described under "Antigravity" below.
+Los adapters de OpenCode y Claude Code traen un `uninstall.mjs` simétrico junto a su instalador. Remueve solo las entradas propias de Pantheon — los agentes Pantheon, los servidores MCP del overlay de ese adapter, las skills `pantheon-*` enlazadas y el bloque `<!-- PANTHEON:START -->` — mientras claves ajenas, agentes, providers y credenciales de tu config quedan intactos. Cada archivo se respalda a una copia fechada `.bak-<timestamp>` antes de modificarlo o borrarlo, y `--dry-run` imprime cada cambio previsto escribiendo nada. Usá la misma bandera que al instalar (`--local` para instalaciones por proyecto). La ruta manual de Antigravity no tiene comando de desinstalación soportado; removelo a mano como se describe en «Antigravity» arriba.
 
 OpenCode:
 
@@ -126,7 +138,7 @@ node adapters/opencode/uninstall.mjs --dry-run
 node adapters/opencode/uninstall.mjs
 ```
 
-Then run `/reload` in OpenCode (do not restart it).
+Después ejecutá `/reload` en OpenCode (no lo reinicies).
 
 Claude Code:
 
@@ -136,83 +148,84 @@ node adapters/claude/uninstall.mjs          # global: ~/.claude
 node adapters/claude/uninstall.mjs --local  # local: ./.claude + ./.mcp.json
 ```
 
-Antigravity (manual route):
+Antigravity (ruta manual):
 
-Remove the Pantheon entries by hand: delete the `mcpServers` entries you merged from `adapters/antigravity/mcp.overlay.json` (`engram`, `context7`, `codegraph`, `playwright`) from `~/.gemini/config/mcp_config.json` — unless you use those servers for something else — and delete the copies of `core/agents/*.md` and `core/skills/pantheon-*` you placed in step 3. The repo's `adapters/antigravity/uninstall.mjs` is experimental and not supported, like its installer; it is not a route documented here.
+Remové las entradas Pantheon a mano: borrá las entradas `mcpServers` que fusionaste desde `adapters/antigravity/mcp.overlay.json` (`engram`, `context7`, `codegraph`, `playwright`) de `~/.gemini/config/mcp_config.json` — salvo que uses esos servidores para otra cosa — y borrá las copias de `core/agents/*.md` y `core/skills/pantheon-*` que pusiste en el paso 3. El `adapters/antigravity/uninstall.mjs` del repo es experimental y no soportado, igual que su instalador; no es una ruta documentada acá.
 
-Invalid JSON in an existing config fails the same clean way for the OpenCode and Claude Code uninstallers as for their installers (`ERROR: Invalid JSON in <path>. Fix the file and re-run.`, exit code 1, nothing modified) — fix the file, then re-run.
+Un JSON inválido en una config existente hace fallar igual de limpio a los desinstaladores de OpenCode y Claude Code que a sus instaladores (`ERROR: Invalid JSON in <path>. Fix the file and re-run.`, código de salida 1, nada modificado) — corregí el archivo y volvé a ejecutar.
 
-## Verify (doctor)
+## ✅ Verificar (doctor)
 
 ```powershell
 node scripts/doctor.mjs
 ```
 
-The doctor is read-only — it writes nothing. It prints `[PASS]`/`[FAIL]` per check and exits with code 1 if any check fails: Node >= 20, `node --check` on the adapter install/uninstall scripts and itself, pinned Playwright (and no paid anthropic default) in every overlay, the free OpenCode model default, the `pantheon-*` skills and agents present in `core/`, and a README drift guard. Run it after cloning, and again after any edit to an overlay or installer. A passing syntax check on the experimental Antigravity scripts does not make them a supported route.
+El doctor es de solo lectura — no escribe nada. Imprime `[PASS]`/`[FAIL]` por chequeo y sale con código 1 si alguno falla: Node >= 20, `node --check` sobre los scripts de instalación/desinstalación de cada adapter y sobre sí mismo, Playwright pinneado (y sin default anthropic pago) en cada overlay, el modelo free por defecto de OpenCode, las skills y agentes `pantheon-*` presentes en `core/`, y una guarda de drift del README. Ejecutalo después de clonar, y de nuevo tras editar un overlay o instalador. Que la sintaxis de los scripts experimentales de Antigravity pase no los convierte en ruta soportada.
 
-## Where configs live
+## 📁 Dónde viven las configs
 
-| Route | Scope | Files |
+| Ruta | Alcance | Archivos |
 |---|---|---|
-| OpenCode | Global | `%USERPROFILE%\.config\opencode\opencode.json` and `AGENTS.md` on Windows; `~/.config/opencode/opencode.json` and `AGENTS.md` on macOS/Linux |
-| Claude Code | Global | `%USERPROFILE%\.claude\` (`agents/`, `skills/`, `CLAUDE.md`) and `%USERPROFILE%\.claude.json` on Windows; `~/.claude/` and `~/.claude.json` on macOS/Linux |
-| Claude Code | `--local` | `./.claude/` (`agents/`, `skills/`, `CLAUDE.md`) and `./.mcp.json` in the current directory |
-| Antigravity | Manual (MCP, verified) | `~/.gemini/config/mcp_config.json` — merge `adapters/antigravity/mcp.overlay.json` into it; do not overwrite existing servers |
-| Antigravity | Manual (agents/skills) | Copy `core/agents/*.md` and `core/skills/pantheon-*` where Antigravity reads them, per its documentation; no path confirmed in the audit (`agy agents` listed none from the locations tested) |
+| OpenCode | Global | `%USERPROFILE%\.config\opencode\opencode.json` y `AGENTS.md` en Windows; `~/.config/opencode/opencode.json` y `AGENTS.md` en macOS/Linux |
+| Claude Code | Global | `%USERPROFILE%\.claude\` (`agents/`, `skills/`, `CLAUDE.md`) y `%USERPROFILE%\.claude.json` en Windows; `~/.claude/` y `~/.claude.json` en macOS/Linux |
+| Claude Code | `--local` | `./.claude/` (`agents/`, `skills/`, `CLAUDE.md`) y `./.mcp.json` en el directorio actual |
+| Antigravity | Manual (MCP, verificado) | `~/.gemini/config/mcp_config.json` — fusionar `adapters/antigravity/mcp.overlay.json` ahí; no sobrescribir servidores existentes |
+| Antigravity | Manual (agentes/skills) | Copiar `core/agents/*.md` y `core/skills/pantheon-*` donde Antigravity los lea, según su documentación; ninguna ruta confirmada en la auditoría (`agy agents` no listó ninguno desde las ubicaciones probadas) |
 
-Playwright MCP runs pinned via `npx -y @playwright/mcp@0.0.87` in the OpenCode and Claude Code overlays and in the Antigravity overlay used by the manual merge. The first launch downloads that exact version from the npm registry; to move to a newer version, edit the version string in the adapter's overlay file, then re-run the installer (OpenCode/Claude Code) or re-merge by hand into `~/.gemini/config/mcp_config.json` (Antigravity).
+El MCP de Playwright corre pinneado vía `npx -y @playwright/mcp@0.0.87` en los overlays de OpenCode y Claude Code y en el overlay de Antigravity usado por la fusión manual. El primer lanzamiento descarga esa versión exacta del registro npm; para pasar a una versión más nueva, editá el string de versión en el overlay del adapter y volvé a ejecutar el instalador (OpenCode/Claude Code) o re-fusioná a mano en `~/.gemini/config/mcp_config.json` (Antigravity).
 
-## Troubleshooting
+## 🩺 Solución de problemas
 
-- **`ERROR: ...opencode.json not found. Install gentle-ai first`** — OpenCode only. Install gentle-ai first, then re-run the Pantheon installer.
-- **`ERROR: Invalid JSON in <path>. Fix the file and re-run.`** — your existing config file has a JSON syntax error (a trailing comma is the usual cause). For the OpenCode and Claude Code installers, fix it, then re-run the installer: nothing about the merge half-applies there, because the installer stops cleanly with exit code 1 before writing. On the Antigravity manual route there is no installer check — fix the JSON in `~/.gemini/config/mcp_config.json` by hand and verify the MCP list again.
-- **Agents do not appear** — in OpenCode, run `/reload` (do not restart). Then verify the agent keys exist in the config at the path for your OS (see table above), and re-run the installer. For Claude Code, start a new session from the directory where you installed (project directory for `--local` installs). For Antigravity, agents not being listed is the expected audit result today (see step 4 above), not a sign you copied wrong; the verified part of that route is the MCP merge.
-- **Model / credits errors in OpenCode** — by default all five Pantheon agents use the free `opencode/muse-ember-1.1-free` model (see `"model"` per agent in `adapters/opencode/overlay.json`). Free models can hit credit or rate limits. To use another model, change the `"model"` value in that overlay file before re-running the installer. Claude Code and Antigravity routes use your own CLI's models and auth, which this package does not set.
-- **`WARN: symlink failed ... copied instead`** — OpenCode and Claude Code installers only. Windows without Developer Mode or admin rights cannot create symlinks. This is normal: the installer falls back to copying files, and re-running refreshes the copies (with dated backups of the previous ones).
-- **Playwright MCP does not start** — it is fetched on first launch with `npx -y @playwright/mcp@0.0.87`, which needs network access to the npm registry once. Check `node --version` is >= 20 and that `npx` works, then start a new session.
+- **`ERROR: ...opencode.json not found. Install gentle-ai first`** — solo OpenCode. Instalá gentle-ai primero y volvé a ejecutar el instalador Pantheon.
+- **`ERROR: Invalid JSON in <path>. Fix the file and re-run.`** — tu archivo de config tiene un error de sintaxis JSON (una coma final es la causa habitual). Para los instaladores de OpenCode y Claude Code, corregilo y volvé a ejecutar: nada de la fusión queda a medias ahí, porque el instalador se detiene limpio con código 1 antes de escribir. En la ruta manual de Antigravity no hay chequeo de instalador — corregí el JSON en `~/.gemini/config/mcp_config.json` a mano y verificá la lista MCP de nuevo.
+- **Los agentes no aparecen** — en OpenCode, ejecutá `/reload` (no reinicies). Después verificá que las claves de agentes existan en la config en la ruta de tu SO (ver tabla arriba) y volvé a ejecutar el instalador. Para Claude Code, iniciá una sesión nueva desde el directorio donde instalaste (directorio del proyecto para instalaciones `--local`). Para Antigravity, que los agentes no se listen es el resultado esperado de la auditoría hoy (ver paso 4 arriba), no señal de que copiaste mal; la parte verificada de esa ruta es la fusión MCP.
+- **Errores de modelo / créditos en OpenCode** — por defecto los cinco agentes Pantheon usan el modelo gratuito `opencode/muse-ember-1.1-free` (ver `"model"` por agente en `adapters/opencode/overlay.json`). Los modelos free pueden chocar con límites de crédito o velocidad. Para usar otro modelo, cambiá el valor `"model"` en ese overlay antes de reejecutar el instalador. Las rutas de Claude Code y Antigravity usan los modelos y la auth de tu propio CLI, que este paquete no configura.
+- **`WARN: symlink failed ... copied instead`** — solo instaladores de OpenCode y Claude Code. Windows sin Modo Desarrollador o sin permisos de administrador no puede crear enlaces simbólicos. Es normal: el instalador cae a copiar archivos, y reejecutar refresca las copias (con backups fechados de las anteriores).
+- **El MCP de Playwright no arranca** — se descarga en el primer lanzamiento con `npx -y @playwright/mcp@0.0.87`, que necesita acceso a red al registro npm una vez. Verificá que `node --version` sea >= 20 y que `npx` funcione, después iniciá una sesión nueva.
 
-## FAQ
+## ❓ FAQ
 
-**Do I need a paid account?**
+**¿Necesito una cuenta paga?**
 
-Not to install Pantheon: the OpenCode and Claude Code installers are pure Node scripts with no dependencies, and the Antigravity route is a manual file edit (Node and `agy` are not required for it). The OpenCode route defaults to the free `opencode/muse-ember-1.1-free` model (changeable in `adapters/opencode/overlay.json`). Claude Code and Antigravity routes use whatever models and authentication your own Claude Code / Antigravity setup provides; gentle-ai (required for the OpenCode route) has its own requirements — see its documentation.
+No para instalar Pantheon: los instaladores de OpenCode y Claude Code son scripts Node puros sin dependencias, y la ruta de Antigravity es una edición manual de archivos (Node y `agy` no son requisito ahí). La ruta de OpenCode usa por defecto el modelo gratuito `opencode/muse-ember-1.1-free` (cambiable en `adapters/opencode/overlay.json`). Las rutas de Claude Code y Antigravity usan los modelos y la autenticación que provea tu propia instalación de Claude Code / Antigravity; gentle-ai (requerido para la ruta de OpenCode) tiene sus propios requisitos — ver su documentación.
 
-**Will it overwrite my existing config?**
+**¿Va a sobrescribir mi config existente?**
 
-No. The OpenCode and Claude Code installers back up each file they are about to modify or replace to a dated `.bak-<timestamp>` copy first, merge non-destructively (your custom MCP `command`/`args`/`url` values and all foreign keys survive), and only update Pantheon-owned entries; `--dry-run` shows every change before anything is written. The Antigravity manual route has no installer and no automatic backup: merging the overlay by hand as instructed (add the missing `mcpServers` entries, never overwrite existing servers) is what keeps your existing Antigravity config intact.
+No. Los instaladores de OpenCode y Claude Code respaldan cada archivo a punto de modificar o reemplazar a una copia fechada `.bak-<timestamp>` primero, fusionan sin destruir (tus valores personalizados de MCP `command`/`args`/`url` y todas las claves ajenas sobreviven), y solo actualizan entradas propias de Pantheon; `--dry-run` muestra cada cambio antes de que se escriba nada. La ruta manual de Antigravity no tiene instalador ni backup automático: fusionar el overlay a mano como se indica (agregar las entradas `mcpServers` que faltan, nunca sobrescribir servidores existentes) es lo que mantiene intacta tu config de Antigravity.
 
-**How do I know it worked?**
+**¿Cómo sé que funcionó?**
 
-Run the verification steps for your route above. For OpenCode and Claude Code: the five agent definitions exist, the MCP config lists `playwright`, instruction markdown contains the `PANTHEON:START` block, and dated backups were created. For Antigravity: the merged servers are listed by `agy mcp list` (if you have `agy`) or in Antigravity's MCP view — agents not being listed yet is expected today, as described in the manual steps. In OpenCode, run `/reload` and delegate a small read-only task to `@minerva` (for example: "locate where X is defined") to see it answer with `path:line` references only.
+Ejecutá los pasos de verificación de tu ruta arriba. Para OpenCode y Claude Code: existen las cinco definiciones de agentes, la config MCP lista `playwright`, el markdown de instrucciones contiene el bloque `PANTHEON:START` y se crearon backups fechados. Para Antigravity: los servidores fusionados aparecen en `agy mcp list` (si tenés `agy`) o en la vista MCP de Antigravity — que los agentes aún no se listen es lo esperado hoy, como se describe en los pasos manuales. En OpenCode, ejecutá `/reload` y delegá una tarea chica de solo lectura a `@minerva` (por ejemplo: «localizá dónde está definido X») para verlo responder solo con referencias `path:line`.
 
-## License and distribution
+## 📜 Licencia y distribución
 
-Pantheon is released under the MIT License — see [LICENSE](LICENSE). The current version is recorded in [VERSION](VERSION) (see [CHANGELOG.md](CHANGELOG.md) for what changed in each release). Distribution is the repository itself: clone or copy it, run `node scripts/doctor.mjs` to verify your checkout, then run the installer for OpenCode or Claude Code — or follow the Antigravity manual steps. Nothing is published to a package registry; the version string lives in `VERSION` and in the changelog, not in a registry tag.
+Pantheon se publica bajo la Licencia MIT — ver [LICENSE](LICENSE). La versión actual está registrada en [VERSION](VERSION) (ver [CHANGELOG.md](CHANGELOG.md) para lo que cambió en cada release). La distribución es el repositorio mismo: clonalo o copialo, ejecutá `node scripts/doctor.mjs` para verificar tu copia y después corré el instalador para OpenCode o Claude Code — o seguí los pasos manuales de Antigravity. Nada se publica en un registro de paquetes; el string de versión vive en `VERSION` y en el changelog, no en un tag de registro.
 
-## Repository architecture
+## 🏗️ Arquitectura del repositorio
 
 ```
-core/                            # CLI-agnostic source of truth (pure Markdown)
-  agents/                        # apollo.md, minerva.md, mars.md, vulcan.md (no pantheon- prefix)
+core/                            # Fuente de verdad agnóstica al CLI (Markdown puro)
+  agents/                        # zeus.md, apollo.md, minerva.md, mars.md, vulcan.md (sin prefijo pantheon-)
   skills/
     pantheon-token-hygiene/      # SKILL.md
     pantheon-visual-audit/       # SKILL.md
 adapters/
   opencode/                      # overlay.json, AGENTS.pantheon.md, install.mjs, uninstall.mjs
   claude/                        # mcp.overlay.json, CLAUDE.pantheon.md, install.mjs, uninstall.mjs
-  antigravity/                   # mcp.overlay.json (manual route), AGENTS.pantheon.md, install.mjs + uninstall.mjs (experimental, not supported)
+  antigravity/                   # mcp.overlay.json (ruta manual), AGENTS.pantheon.md, install.mjs + uninstall.mjs (experimental, no soportado)
 scripts/
-  doctor.mjs                     # read-only verification (node scripts/doctor.mjs)
-SPEC.md                          # design spec
-README.md                        # this guide
-CHANGELOG.md                     # release notes
+  doctor.mjs                     # Verificación read-only (node scripts/doctor.mjs)
+SPEC.md                          # Spec de diseño
+README.md                        # Esta guía (español)
+README.en.md                     # English version
+CHANGELOG.md                     # Notas de release
 LICENSE                          # MIT
-VERSION                          # current version
+VERSION                          # Versión actual
 ```
 
-- **`core/`** is Markdown (with one OpenCode carryover, below). Agent files carry no `pantheon-` prefix (plain `apollo.md`); skills keep the `pantheon-` prefix to avoid collisions with gentle-ai skills. Agent files include an OpenCode-style `permission:` frontmatter block, copied verbatim to the other CLIs: Claude Code and Antigravity do not translate or enforce it.
-- **`adapters/opencode/`** injects the agents into the `"agent"` block of `opencode.json`, links the skills, and writes the Pantheon constitution block into `AGENTS.md`.
-- **`adapters/claude/`** copies the agents and links the skills under `.claude/`, merges MCP servers, and writes the block into `CLAUDE.md`.
-- **`adapters/antigravity/`** supplies `mcp.overlay.json` for the manual route: merge it by hand into `~/.gemini/config/mcp_config.json`, the only MCP path verified in the audit. Its `install.mjs`/`uninstall.mjs` are experimental and not supported, and no agent/skill path is confirmed (`agy agents` listed none from the locations tested).
+- **`core/`** es Markdown (con una salvedad de OpenCode, abajo). Los archivos de agente no llevan prefijo `pantheon-` (`apollo.md` pelado); las skills conservan el prefijo `pantheon-` para no colisionar con las skills de gentle-ai. Los archivos de agente incluyen un bloque frontmatter `permission:` estilo OpenCode, copiado verbatim a los otros CLI: Claude Code y Antigravity no lo traducen ni lo aplican.
+- **`adapters/opencode/`** inyecta los agentes en el bloque `"agent"` de `opencode.json`, enlaza las skills y escribe el bloque de constitución Pantheon en `AGENTS.md`.
+- **`adapters/claude/`** copia los agentes y enlaza las skills bajo `.claude/`, fusiona los servidores MCP y escribe el bloque en `CLAUDE.md`.
+- **`adapters/antigravity/`** provee `mcp.overlay.json` para la ruta manual: fusionarlo a mano en `~/.gemini/config/mcp_config.json`, la única ruta MCP verificada en la auditoría. Sus `install.mjs`/`uninstall.mjs` son experimentales y no soportados, y ninguna ruta de agentes/skills está confirmada (`agy agents` no listó ninguno desde las ubicaciones probadas).
 
-See [SPEC.md](SPEC.md) for the full design.
+Ver [SPEC.md](SPEC.md) para el diseño completo.
